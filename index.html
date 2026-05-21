@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard IKM Minyak Kelapa</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #0a3d2e;
+      --green-mid: #1a6b4a;
+      --green-light: #2d9e6b;
+      --cream: #f5f0e8;
+      --cream-dark: #e8e0cc;
+      --gold: #c8a84b;
+      --gold-light: #e8c96a;
+      --text-dark: #1a1a18;
+      --text-mid: #3d3d38;
+      --text-light: #7a7a72;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--green-dark);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-mid); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 6rem 3rem 3rem;
+      gap: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; right: -5%;
+      width: 55%;
+      height: 120%;
+      background: var(--green-dark);
+      border-radius: 0 0 0 40%;
+      z-index: 0;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      color: var(--green-dark);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 42ch;
+      margin-bottom: 2rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--green-dark);
+      color: var(--cream);
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--green-mid); transform: translateY(-1px); }
+    .hero-cta .arrow { font-size: 1rem; transition: transform 0.2s; }
+    .hero-cta:hover .arrow { transform: translateX(3px); }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 1rem;
+      align-items: flex-end;
+      padding-right: 1rem;
+    }
+    .stat-card {
+      background: rgba(245,240,232,0.15);
+      border: 1px solid rgba(245,240,232,0.25);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      color: var(--cream);
+      width: 220px;
+      animation: floatUp 0.6s ease both;
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.1s; align-self: flex-start; }
+    .stat-card:nth-child(2) { animation-delay: 0.25s; }
+    .stat-card:nth-child(3) { animation-delay: 0.4s; align-self: flex-start; margin-left: 2rem; }
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stat-label { font-size: 0.75rem; opacity: 0.7; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+    .stat-value { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--gold-light); }
+    .stat-sub { font-size: 0.75rem; opacity: 0.6; margin-top: 0.2rem; }
+    .stat-bar { height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; margin-top: 0.8rem; overflow: hidden; }
+    .stat-bar-fill { height: 100%; background: var(--gold); border-radius: 2px; }
+
+    /* SECTION */
+    section { padding: 5rem 3rem; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--green-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.75;
+      max-width: 52ch;
+    }
+
+    /* FITUR */
+    .fitur { background: var(--green-dark); color: var(--cream); }
+    .fitur .section-title { color: var(--cream); }
+    .fitur .section-desc { color: rgba(245,240,232,0.65); }
+    .fitur-header { margin-bottom: 3rem; }
+    .fitur-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .fitur-item {
+      border: 1px solid rgba(245,240,232,0.12);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: border-color 0.25s, background 0.25s;
+      cursor: default;
+    }
+    .fitur-item:hover {
+      border-color: var(--gold);
+      background: rgba(200,168,75,0.06);
+    }
+    .fitur-icon {
+      width: 42px; height: 42px;
+      background: rgba(200,168,75,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .fitur-name {
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .fitur-desc { font-size: 0.85rem; color: rgba(245,240,232,0.55); line-height: 1.65; }
+
+    /* TEKNOLOGI */
+    .teknologi { background: var(--cream); }
+    .tek-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .tek-pills { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+    .tek-pill {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--green-dark);
+      color: var(--cream);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .tek-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+    .tek-visual {
+      background: var(--green-dark);
+      border-radius: 20px;
+      padding: 2rem;
+      color: var(--cream);
+    }
+    .tek-visual-title { font-size: 0.75rem; opacity: 0.5; letter-spacing: 0.08em; margin-bottom: 1.2rem; }
+    .flow-step {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .flow-num {
+      width: 28px; height: 28px;
+      background: var(--gold);
+      color: var(--green-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .flow-line { width: 1px; height: 16px; background: rgba(255,255,255,0.15); margin-left: 13px; }
+
+    /* PROFILE */
+    .profile { background: var(--cream-dark); }
+    .profile-card {
+      max-width: 600px;
+      background: var(--green-dark);
+      border-radius: 24px;
+      padding: 2.5rem;
+      color: var(--cream);
+      margin-top: 2rem;
+    }
+    .profile-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+    .profile-nim { font-size: 0.85rem; opacity: 0.6; margin-bottom: 1.5rem; }
+    .profile-rows { display: flex; flex-direction: column; gap: 0.6rem; }
+    .profile-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .profile-row:last-child { border-bottom: none; }
+    .profile-key { opacity: 0.55; }
+    .profile-val { font-weight: 500; text-align: right; }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark);
+      color: rgba(245,240,232,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">IKM<span>.</span>Dashboard</div>
+    <div class="nav-links">
+      <a href="#fitur">Fitur</a>
+      <a href="#teknologi">Teknologi</a>
+      <a href="#profil">Profil</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-tag">Dashboard IKM Minyak Kelapa</div>
+      <h1>Pantau <em>Produksi</em> &amp; Penjualan dengan Mudah</h1>
+      <p class="hero-desc">
+        Platform digital sederhana untuk membantu IKM Minyak Kelapa dalam mengelola
+        data produksi, stok, dan keuangan secara efisien dari satu halaman.
+      </p>
+      <a href="#fitur" class="hero-cta">Lihat Fitur <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-card">
+        <div class="stat-label">PRODUKSI HARI INI</div>
+        <div class="stat-value">240 L</div>
+        <div class="stat-sub">+12% dari kemarin</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:72%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">PENDAPATAN BULAN INI</div>
+        <div class="stat-value">Rp 18,4 jt</div>
+        <div class="stat-sub">Target: Rp 25 jt</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:58%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">STOK BAHAN BAKU</div>
+        <div class="stat-value">1.200 kg</div>
+        <div class="stat-sub">Cukup untuk 5 hari</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:40%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITUR -->
+  <section class="fitur" id="fitur">
+    <div class="fitur-header">
+      <div class="section-label">Apa yang bisa dilakukan</div>
+      <div class="section-title">Fitur Utama Dashboard</div>
+      <p class="section-desc">Semua yang dibutuhkan IKM untuk mengelola operasional harian dalam satu tampilan yang bersih.</p>
+    </div>
+    <div class="fitur-grid">
+      <div class="fitur-item">
+        <div class="fitur-icon">📊</div>
+        <div class="fitur-name">Monitoring Produksi</div>
+        <div class="fitur-desc">Catat dan pantau data produksi minyak kelapa setiap hari secara real-time.</div>
+      </div>
+      <div class="fitur-item">
+        <div class="fitur-icon">💰</div>
+        <div class="fitur-name">Data Penjualan</div>
+        <div class="fitur-desc">Rekap transaksi penjualan harian, mingguan, dan bulanan dalam satu tabel.</div>
+      </div>
+      <div class="fitur-item">
+        <div class="fitur-icon">📈</div>
+        <div class="fitur-name">Grafik Interaktif</div>
+        <div class="fitur-desc">Visualisasi tren produksi dan pendapatan dalam bentuk grafik yang mudah dibaca.</div>
+      </div>
+      <div class="fitur-item">
+        <div class="fitur-icon">📦</div>
+        <div class="fitur-name">Manajemen Stok</div>
+        <div class="fitur-desc">Kelola stok bahan baku kelapa dan produk jadi agar tidak kekurangan atau kelebihan.</div>
+      </div>
+      <div class="fitur-item">
+        <div class="fitur-icon">📋</div>
+        <div class="fitur-name">Laporan Keuangan</div>
+        <div class="fitur-desc">Ringkasan laporan keuangan sederhana berbasis web, tanpa perlu software akuntansi.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEKNOLOGI -->
+  <section class="teknologi" id="teknologi">
+    <div class="tek-layout">
+      <div>
+        <div class="section-label">Stack Teknologi</div>
+        <div class="section-title">Dibangun dengan Teknologi Web Dasar</div>
+        <p class="section-desc">Aplikasi ini sengaja dibangun tanpa framework berat agar mudah dipelajari, dimodifikasi, dan dijalankan di semua perangkat.</p>
+        <div class="tek-pills">
+          <div class="tek-pill"><div class="dot"></div> HTML — Struktur halaman</div>
+          <div class="tek-pill"><div class="dot"></div> CSS — Tampilan & layout</div>
+          <div class="tek-pill"><div class="dot"></div> JavaScript — Interaktivitas & grafik</div>
+        </div>
+      </div>
+      <div class="tek-visual">
+        <div class="tek-visual-title">ALUR CI/CD PIPELINE</div>
+        <div class="flow-step"><div class="flow-num">1</div> Git Push ke GitHub</div>
+        <div class="flow-line"></div>
+        <div class="flow-step"><div class="flow-num">2</div> GitHub Actions: Validasi kode</div>
+        <div class="flow-line"></div>
+        <div class="flow-step"><div class="flow-num">3</div> Testing otomatis (Cypress)</div>
+        <div class="flow-line"></div>
+        <div class="flow-step"><div class="flow-num">4</div> Preview di staging</div>
+        <div class="flow-line"></div>
+        <div class="flow-step"><div class="flow-num">5</div> Deploy ke GitHub Pages</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="profile" id="profil">
+    <div class="section-label">Developer</div>
+    <div class="section-title">Profil Pembuat</div>
+    <div class="profile-card">
+      <div class="profile-name">Fatimah Nuraini</div>
+      <div class="profile-nim">NIM: 1324064</div>
+      <div class="profile-rows">
+        <div class="profile-row">
+          <span class="profile-key">Program Studi</span>
+          <span class="profile-val">Sistem Informasi Industri Otomotif</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-key">Universitas</span>
+          <span class="profile-val">Politeknik STMI Jakarta</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-key">Mata Kuliah</span>
+          <span class="profile-val">Pemrograman Web</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-key">Proyek</span>
+          <span class="profile-val">Dashboard IKM Minyak Kelapa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dibuat oleh <span>Fatimah Nuraini</span> &mdash; Politeknik STMI Jakarta &mdash; 2025
+  </footer>
+
+</body>
+</html>
